@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>部門公告 - 僅供內部使用</title>
+  <style>
+    body { 
+      margin: 0; 
+      min-height: 100vh; 
+      display: flex; 
+      flex-direction: column;
+      justify-content: center; 
+      align-items: center; 
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft JhengHei", sans-serif; 
+      padding: 40px 20px;
+      box-sizing: border-box;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+    .container { 
+      text-align: center; 
+      width: 100%; 
+      max-width: 1100px; 
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    h1 { font-size: 28px; margin-bottom: 24px; color: #111; }
+    h2 { font-size: 20px; margin-bottom: 16px; color: #444; }
+    #loginSection { 
+      font-size: 20px; 
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .input-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    input[type="password"] { 
+      font-size: 16px; 
+      padding: 8px 12px; 
+      width: 220px; 
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button { 
+      font-size: 16px; 
+      padding: 8px 16px; 
+      cursor: pointer; 
+      background-color: #0056b3;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background-color: #004085;
+    }
+    
+    /* Table & Responsive Styles */
+    #fileSection {
+      width: 100%;
+    }
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 20px auto;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    table { border-collapse: collapse; width: 100%; max-width: 1080px; margin: auto; }
+    th, td { border: 1px solid #eee; padding: 12px; vertical-align: middle; min-width: 160px; }
+    th { color: white; padding: 14px 12px; font-weight: 600; text-align: center; }
+    td { text-align: left; }
+    a { color: #0056b3; text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    
+    #logoutBtn {
+      background-color: #6c757d;
+    }
+    #logoutBtn:hover {
+      background-color: #5a6268;
+    }
+    #sessionMsg { font-size: 15px; color: #666; margin-top: 16px; }
+    #errorMsg { color: #dc3545; font-size: 14px; margin-top: 8px; min-height: 20px; }
+    em.no-ann { color: #999; font-style: normal; display: block; text-align: center; width: 100%; }
+    
+    /* Video Modal Overlay Styles */
+    .video-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .video-overlay video {
+      width: 90%;
+      max-width: 960px;
+      max-height: 70vh;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      background-color: #000;
+    }
+    .video-close-btn {
+      margin-top: 20px;
+      font-size: 16px;
+      padding: 10px 24px;
+      background-color: #fff;
+      color: #333;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .video-close-btn:hover {
+      background-color: #ddd;
+    }
+    
+    @media (max-width:900px) {
+      table { font-size: 14px; }
+      th, td { padding: 10px 8px; }
+      input[type="password"] { width: 160px; }
+      body { padding: 20px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>部門公告 - 僅供內部使用</h1>
+
+    <div id="loginSection">
+      <h2>請輸入密碼</h2>
+      <div class="input-group">
+        <input type="password" id="passwordInput" placeholder="密碼" aria-label="Password Input" />
+        <button id="submitBtn">提交</button>
+      </div>
+      <p id="errorMsg"></p>
+    </div>
+
+    <div id="fileSection" style="display:none;"></div>
+
+    <button id="logoutBtn" style="display:none; margin-top:20px;">手動登出</button>
+    <p id="sessionMsg"></p>
+  </div>
+
+  <div id="videoModal" class="video-overlay" style="display: none;">
+    <video id="modalVideo" controls></video>
+    <button id="closeVideoBtn" class="video-close-btn">返回主畫面</button>
+  </div>
+
+  <script>
+    const formCategories = {
+      "市場部":[
+	{ name: "20260828_Memo_香港開心購物節_國泰優惠", file: "20260828_Memo_香港開心購物節_國泰優惠.pdf", icon: "📄", expiry: "2027-04-01"},
+	{ name: "20261102_Memo_ThePoint幸運大抽獎", file: "20261102_Memo_ThePoint幸運大抽獎.pdf", icon: "📄", expiry: "2027-01-01"},
+	{ name: "20261130_Memo_東港城_超次元冬幻祭", file: "20261130_Memo_東港城_超次元冬幻祭.pdf", icon: "📄", expiry: "2027-01-11"},
+	{ name: "20261117_Memo_香港仔中心x支付寶", file: "20261117_Memo_香港仔中心x支付寶.pdf", icon: "📄", expiry: "2027-01-18"},
+	{ name: "20261118_Memo_石籬_冬日港味．聖誕傳情", file: "20261118_Memo_石籬_冬日港味．聖誕傳情.pdf", icon: "📄", expiry: "2027-01-02"},
+	{ name: "20261116_Memo_香港冬日消費狂賞", file: "20261116_Memo_香港冬日消費狂賞.pdf", icon: "📄", expiry: "2027-01-18"},
+	{ name: "20261112_Memo_《Mikiki 2026 11月至12月 消費特刊》", file: "20261112_Memo_《Mikiki 2026 11月至12月 消費特刊》.pdf", icon: "📄", expiry: "2027-01-01"},
+	{ name: "20261112_Memo_奧海城「聖誕印章收集活動」", file: "20261112_Memo_奧海城「聖誕印章收集活動」.pdf", icon: "📄", expiry: "2027-01-04"},
+	{ name: "20261102_Memo_昋港仔聖誕推廣", file: "20261102_Memo_昋港仔聖誕推廣.pdf", icon: "📄", expiry: "2027-02-01"},
+	{ name: "20261102_Memo_星峰薈住客優惠", file: "20261102_Memo_星峰薈住客優惠.pdf", icon: "📄", expiry: "2027-03-01"},
+	{ name: "20261007_Memo_慈善獎券2026", file: "20261007_Memo_慈善獎券2026.pdf", icon: "📄", expiry: "2027-01-27"},
+	{ name: "20261007_Memo_領展「身心健康」", file: "20261007_Memo_領展「身心健康」.pdf", icon: "📄", expiry: "2027-01-01"},
+	{ name: "專門店Promotion_20260903", file: "專門店Promotion_20260903.pdf", icon: "📄"},
+        { name: "20260729_Memo_九龍東帝苑酒店住客優惠", file: "20260729_Memo_九龍東帝苑酒店住客優惠.pdf", icon: "📄", expiry: "2027-04-01"},      
+        { name: "20260424_Memo_$50 Coupon(專門店版本)", file: "20260424_Memo_$50coupon(專門店版本).pdf", icon: "📄", expiry: "2026-12-31"},
+        { name: "20240903_Memo_使用優惠券指引", file: "20240903_Memo_使用優惠券指引.pdf", icon: "📄"},
+        { name: "20260402_Memo_HKTB_YRO26-27", file: "20260402_Memo_HKTB_YRO26-27.pdf", icon: "📄", expiry: "2027-04-01" },
+        { name: "20241208_Memo_長者卡樂悠卡", file: "20241208_Memo_長者卡樂悠卡.pdf", icon: "📄"},
+        { name: "20260615_Memo_Olympian City S+ REWARDS_S Dollar", file: "20260615_Memo_Olympian City S+ REWARDS_S Dollar.pdf", icon: "📄"},
+        { name: "20250616_Memo_$50 Coupon(新加印版本)", file: "20250616_Memo_$50coupon(新加印版本).pdf", icon: "📄"},
+        { name: "20250922_Memo_The Point「會員全年尊尚禮遇」", file: "20250922_Memo_The Point「會員全年尊尚禮遇」.pdf", icon: "📄", expiry: "2026-12-31" },
+        { name: "20251216_Memo_Olympian City S+ REWARDS_S Coupon", file: "20251216_Memo_Olympian City S+ REWARDS_S Coupon.pdf", icon: "📄"},
+        { name: "20251230_Memo_Olympian City_YRO2026", file: "20251230_Memo_Olympian City_YRO2026.pdf", icon: "📄", expiry: "2026-12-31" },
+        { name: "20260119_Memo_Olympian City_全年印花賞", file: "20260119_Memo_Olympian City_全年印花賞.pdf", icon: "📄", expiry: "2026-12-31" },
+        { name: "20260204_Memo_The Point新地商場x內地支付寶2026消費獎賞活動", file: "20260204_Memo_The Point新地商場x 內地支付寶 2026 消費獎賞活動.pdf", icon: "📄", expiry: "2026-12-31" },
+        { name: "20260514_Memo_恒基兆業地產成員尊享優惠", file: "20260514_Memo_恒基兆業地產成員尊享優惠.pdf", icon: "📄", expiry: "2026-12-31"},
+        { name: "20260514_Memo_恒基兆業地產成員- HLD PMD Staff Card Samples", file: "20260514_Memo_恒基兆業地產成員尊享優惠-HLD PMD Staff Card Samples.pdf", icon: "📄", expiry: "2026-12-31"},
+        { name: "20260508_Memo_將軍澳中心電子現金劵", file: "20260508_Memo_將軍澳中心電子現金劵.pdf", icon: "📄"}
+      ],
+
+      "銷售與營運部": [],
+      "人力資源及行政部": [
+        { name: "如何蒞臨 Office", file: "lead the way.mp4", icon: "📹" }
+      ],
+
+      "電腦部": [
+        { name: "POS操作速查表", file: "POS操作速查表.pdf", icon: "📄" },
+        { name: "PE條碼列表", file: "PE條碼列表.pdf", icon: "📄" },
+        { name: "POS機WiFi連接教學", file: "POS機WiFi連接教學.mp4", icon: "📹" },
+        { name: "手機個人熱點設定", file: "手機個人熱點設定.pdf", icon: "📄" },
+        { name: "實體優惠券支付流程", file: "實體優惠券支付流程.pdf", icon: "📄" }
+      ]
+    };
+
+    let countdownInterval = null;
+
+    document.getElementById("submitBtn").addEventListener("click", checkPassword);
+    document.getElementById("logoutBtn").addEventListener("click", confirmLogout);
+    document.getElementById("closeVideoBtn").addEventListener("click", closeVideo);
+    document.getElementById("passwordInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") checkPassword();
+    });
+
+    function checkPassword() {
+      const input = document.getElementById("passwordInput").value;
+      const correctPassword = "23306811";
+      document.getElementById("errorMsg").textContent = "";
+      if (!input) {
+        document.getElementById("errorMsg").textContent = "請輸入密碼。";
+        return;
+      }
+      if (input === correctPassword) {
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("fileSection").style.display = "block";
+        document.getElementById("logoutBtn").style.display = "inline-block";
+        renderFiles();
+        startLogoutTimer();
+      } else {
+        document.getElementById("errorMsg").textContent = "密碼錯誤，請再試一次。";
+      }
+    }
+
+    function renderFiles() {
+      const section = document.getElementById("fileSection");
+      section.innerHTML = "";
+
+      const table = document.createElement("table");
+
+      const departments = Object.keys(formCategories);
+
+      const processedCategories = {};
+      const today = new Date();
+
+      departments.forEach(dept => {
+        const validForms = formCategories[dept].filter(item => {
+          if (!item.expiry) return true;
+          const expiryDate = new Date(item.expiry + "T23:59:59");
+          return expiryDate >= today;
+        });
+
+        processedCategories[dept] = validForms.sort((a, b) => {
+          const dateA = parseInt(a.name.split("_")[0], 10) || 0;
+          const dateB = parseInt(b.name.split("_")[0], 10) || 0;
+          return dateB - dateA;
+        });
+      });
+
+      const headerRow = document.createElement("tr");
+      departments.forEach(dept => {
+        const th = document.createElement("th");
+        th.textContent = dept;
+        th.style.backgroundColor =
+          dept === "市場部" ? "#8B0000" :
+          dept === "銷售與營運部" ? "#00008B" :
+          dept === "人力資源及行政部" ? "#2F4F4F" :
+          dept === "電腦部" ? "#006400" : "#6c757d";
+        headerRow.appendChild(th);
+      });
+      table.appendChild(headerRow);
+
+      const maxLength = Math.max(...Object.values(processedCategories).map(arr => arr.length));
+      const rowsCount = Math.max(1, maxLength);
+
+      for (let i = 0; i < rowsCount; i++) {
+        const row = document.createElement("tr");
+        departments.forEach(dept => {
+          const td = document.createElement("td");
+          const deptForms = processedCategories[dept];
+
+          if (deptForms[i]) {
+            const fileUrl = encodeURI(deptForms[i].file);
+            const fileName = escapeHtml(deptForms[i].name);
+            const isVideo = deptForms[i].file.toLowerCase().endsWith('.mp4');
+
+            if (isVideo) {
+              td.innerHTML = `${deptForms[i].icon} <a href="#" onclick="playVideo('${fileUrl}'); return false;">${fileName}</a>`;
+            } else {
+              td.innerHTML = `${deptForms[i].icon} <a href="${fileUrl}" download>${fileName}</a>`;
+            }
+          } else {
+            if (i === 0) {
+              td.innerHTML = `<em class="no-ann">— 暫無公告 —</em>`;
+            } else {
+              td.innerHTML = "";
+            }
+          }
+          row.appendChild(td);
+        });
+        table.appendChild(row);
+      }
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "table-responsive";
+      wrapper.appendChild(table);
+
+      section.appendChild(wrapper);
+    }
+
+    function playVideo(url) {
+      const modal = document.getElementById("videoModal");
+      const video = document.getElementById("modalVideo");
+      
+      video.src = url;
+      modal.style.display = "flex";
+      video.play();
+
+      video.onended = function() {
+        closeVideo();
+      };
+    }
+
+    function closeVideo() {
+      const modal = document.getElementById("videoModal");
+      const video = document.getElementById("modalVideo");
+      
+      video.pause();
+      video.src = ""; 
+      modal.style.display = "none";
+    }
+
+    function startLogoutTimer() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      let remaining = 600; 
+      updateCountdown(remaining);
+      countdownInterval = setInterval(() => {
+        remaining--;
+        updateCountdown(remaining);
+        if (remaining <= 0) {
+          clearInterval(countdownInterval);
+          logout(true);
+        }
+      }, 1000);
+    }
+
+    function updateCountdown(seconds) {
+      const minutes = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      document.getElementById("sessionMsg").textContent =
+        "工作階段剩餘時間: " + minutes + "分 " + (secs < 10 ? "0" : "") + secs + "秒";
+    }
+
+    function confirmLogout() {
+      if (confirm("確定要登出嗎？")) logout(false);
+    }
+
+    function logout(auto = true) {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      closeVideo(); 
+      document.getElementById("loginSection").style.display = "block";
+      document.getElementById("fileSection").style.display = "none";
+      document.getElementById("passwordInput").value = "";
+      document.getElementById("logoutBtn").style.display = "none";
+      document.getElementById("sessionMsg").textContent = "";
+      document.getElementById("errorMsg").textContent = auto ? "工作階段已到期，請重新登入。" : "";
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>

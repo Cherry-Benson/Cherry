@@ -66,30 +66,6 @@
       background-color: #004085;
     }
     
-    /* QR Code Container Styling */
-    .qr-container {
-      margin-top: 35px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .qr-text {
-      font-size: 26px; /* Updated: Increased to 26px */
-      font-weight: 600;
-      color: #333;
-      margin-bottom: 16px;
-    }
-    .qr-image {
-      width: 260px; /* Updated: Increased to 260px */
-      height: 260px; /* Updated: Increased to 260px */
-      border: 1px solid #e0e0e0;
-      padding: 8px;
-      background: #fff;
-      border-radius: 4px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-    
     /* Table & Responsive Styles */
     #fileSection {
       width: 100%;
@@ -174,11 +150,6 @@
         <button id="submitBtn">提交</button>
       </div>
       <p id="errorMsg"></p>
-      
-      <div class="qr-container">
-        <div class="qr-text">您亦可掃描下方行動條碼造訪網站</div>
-        <img class="qr-image" src="網頁二維碼.gif" alt="網頁二維碼" />
-      </div>
     </div>
 
     <div id="fileSection" style="display:none;"></div>
@@ -208,21 +179,21 @@
 	{ name: "20261007_Memo_慈善獎券2026", file: "20261007_Memo_慈善獎券2026.pdf", icon: "📄", expiry: "2027-01-27"},
 	{ name: "20261007_Memo_領展「身心健康」", file: "20261007_Memo_領展「身心健康」.pdf", icon: "📄", expiry: "2027-01-01"},
 	{ name: "專門店Promotion_20260903", file: "專門店Promotion_20260903.pdf", icon: "📄"},
-    { name: "20260729_Memo_九龍東帝苑酒店住客優惠", file: "20260729_Memo_九龍東帝苑酒店住客優惠.pdf", icon: "📄", expiry: "2027-04-01"},      
-    { name: "20260424_Memo_$50 Coupon(專門店版本)", file: "20260424_Memo_$50coupon(專門店版本).pdf", icon: "📄", expiry: "2026-12-31"},
-    { name: "20240903_Memo_使用優惠券指引", file: "20240903_Memo_使用優惠券指引.pdf", icon: "📄"},
-    { name: "20260402_Memo_HKTB_YRO26-27", file: "20260402_Memo_HKTB_YRO26-27.pdf", icon: "📄", expiry: "2027-04-01" },
-    { name: "20241208_Memo_長者卡樂悠卡", file: "20241208_Memo_長者卡樂悠卡.pdf", icon: "📄"},
-    { name: "20260615_Memo_Olympian City S+ REWARDS_S Dollar", file: "20260615_Memo_Olympian City S+ REWARDS_S Dollar.pdf", icon: "📄"},
-    { name: "20250616_Memo_$50 Coupon(新加印版本)", file: "20250616_Memo_$50coupon(新加印版本).pdf", icon: "📄"},
-    { name: "20250922_Memo_The Point「會員全年尊尚禮遇」", file: "20250922_Memo_The Point「會員全年尊尚禮遇」.pdf", icon: "📄", expiry: "2026-12-31" },
-    { name: "20251216_Memo_Olympian City S+ REWARDS_S Coupon", file: "20251216_Memo_Olympian City S+ REWARDS_S Coupon.pdf", icon: "📄"},
-    { name: "20251230_Memo_Olympian City_YRO2026", file: "20251230_Memo_Olympian City_YRO2026.pdf", icon: "📄", expiry: "2026-12-31" },
-    { name: "20260119_Memo_Olympian City_全年印花賞", file: "20260119_Memo_Olympian City_全年印花賞.pdf", icon: "📄", expiry: "2026-12-31" },
-    { name: "20260204_Memo_The Point新地商場x內地支付寶2026消費獎賞活動", file: "20260204_Memo_The Point新地商場x 內地支付寶 2026 消費獎賞活動.pdf", icon: "📄", expiry: "2026-12-31" },
-    { name: "20260514_Memo_恒基兆業地產成員尊享優惠", file: "20260514_Memo_恒基兆業地產成員尊享優惠.pdf", icon: "📄", expiry: "2026-12-31"},
-    { name: "20260514_Memo_恒基兆業地產成員- HLD PMD Staff Card Samples", file: "20260514_Memo_恒基兆業地產成員尊享優惠-HLD PMD Staff Card Samples.pdf", icon: "📄", expiry: "2026-12-31"},
-    { name: "20260508_Memo_將軍澳中心電子現金劵", file: "20260508_Memo_將軍澳中心電子現金劵.pdf", icon: "📄"}
+        { name: "20260729_Memo_九龍東帝苑酒店住客優惠", file: "20260729_Memo_九龍東帝苑酒店住客優惠.pdf", icon: "📄", expiry: "2027-04-01"},      
+        { name: "20260424_Memo_$50 Coupon(專門店版本)", file: "20260424_Memo_$50coupon(專門店版本).pdf", icon: "📄", expiry: "2026-12-31"},
+        { name: "20240903_Memo_使用優惠券指引", file: "20240903_Memo_使用優惠券指引.pdf", icon: "📄"},
+        { name: "20260402_Memo_HKTB_YRO26-27", file: "20260402_Memo_HKTB_YRO26-27.pdf", icon: "📄", expiry: "2027-04-01" },
+        { name: "20241208_Memo_長者卡樂悠卡", file: "20241208_Memo_長者卡樂悠卡.pdf", icon: "📄"},
+        { name: "20260615_Memo_Olympian City S+ REWARDS_S Dollar", file: "20260615_Memo_Olympian City S+ REWARDS_S Dollar.pdf", icon: "📄"},
+        { name: "20250616_Memo_$50 Coupon(新加印版本)", file: "20250616_Memo_$50coupon(新加印版本).pdf", icon: "📄"},
+        { name: "20250922_Memo_The Point「會員全年尊尚禮遇」", file: "20250922_Memo_The Point「會員全年尊尚禮遇」.pdf", icon: "📄", expiry: "2026-12-31" },
+        { name: "20251216_Memo_Olympian City S+ REWARDS_S Coupon", file: "20251216_Memo_Olympian City S+ REWARDS_S Coupon.pdf", icon: "📄"},
+        { name: "20251230_Memo_Olympian City_YRO2026", file: "20251230_Memo_Olympian City_YRO2026.pdf", icon: "📄", expiry: "2026-12-31" },
+        { name: "20260119_Memo_Olympian City_全年印花賞", file: "20260119_Memo_Olympian City_全年印花賞.pdf", icon: "📄", expiry: "2026-12-31" },
+        { name: "20260204_Memo_The Point新地商場x內地支付寶2026消費獎賞活動", file: "20260204_Memo_The Point新地商場x 內地支付寶 2026 消費獎賞活動.pdf", icon: "📄", expiry: "2026-12-31" },
+        { name: "20260514_Memo_恒基兆業地產成員尊享優惠", file: "20260514_Memo_恒基兆業地產成員尊享優惠.pdf", icon: "📄", expiry: "2026-12-31"},
+        { name: "20260514_Memo_恒基兆業地產成員- HLD PMD Staff Card Samples", file: "20260514_Memo_恒基兆業地產成員尊享優惠-HLD PMD Staff Card Samples.pdf", icon: "📄", expiry: "2026-12-31"},
+        { name: "20260508_Memo_將軍澳中心電子現金劵", file: "20260508_Memo_將軍澳中心電子現金劵.pdf", icon: "📄"}
       ],
 
       "銷售與營運部": [],
